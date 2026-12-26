@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101916">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Moje financie">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Moje financie</title>
+<style>
+:root{--bg:#0e1512;--panel:#17211c;--panel2:#1d2a23;--line:#2b3a31;--text:#f1f6f2;--muted:#9aaba0;--green:#73dfa4;--red:#ff8585;--amber:#f2c879;--radius:19px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.app{max-width:760px;margin:auto;padding:20px 16px 42px}.top{display:flex;justify-content:space-between;align-items:center;margin:5px 0 22px}.eyebrow{font-size:11px;letter-spacing:1.5px;color:var(--muted);font-weight:700}.top h1{font-size:25px;margin:5px 0 0}.pill{border:1px solid #315440;color:var(--green);padding:7px 10px;border-radius:30px;font-size:11px;font-weight:700}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:13px}.hero{background:linear-gradient(145deg,#1d382a,#17251e 65%);border-color:#315440}.label{font-size:12px;color:var(--muted)}.big{font-size:34px;font-weight:750;letter-spacing:-1px;margin:6px 0}.green{color:var(--green)}.red{color:var(--red)}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}.stat strong{display:block;font-size:22px;margin-top:7px}.section-title{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 11px}.section-title h2{font-size:17px;margin:0}.section-title span{font-size:12px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.row-main{min-width:0}.row-name{font-weight:600}.row-sub{font-size:12px;color:var(--muted);margin-top:3px}.amount{font-weight:700;white-space:nowrap}.actions{display:flex;gap:6px}.iconbtn{border:1px solid var(--line);background:#223128;color:var(--muted);border-radius:9px;padding:6px 9px;font-size:13px}
+button{font:inherit;cursor:pointer}.primary{background:var(--green);color:#102017;border:0;border-radius:12px;padding:11px 14px;font-weight:750}.secondary{background:#223128;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.addbar{display:flex;gap:8px;margin-top:12px}.addbar button{flex:1}
+.bartrack{height:9px;background:#29372f;border-radius:20px;overflow:hidden;margin:12px 0 7px}.barfill{height:100%;background:var(--green);border-radius:20px;width:0%}.chart{display:flex;align-items:end;gap:7px;height:135px;padding:10px 0 0}.barcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px;min-width:0}.bar{width:100%;max-width:30px;background:linear-gradient(180deg,#8be9b3,#3a9867);border-radius:7px 7px 2px 2px;min-height:3px}.barlabel{font-size:10px;color:var(--muted)}.projection{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:13px}.projection div{background:var(--panel2);padding:10px 7px;border-radius:12px;text-align:center}.projection b{display:block;margin-top:5px;font-size:14px}.projection small{font-size:10px;color:var(--muted)}
+.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;background:#101a14;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;min-width:0}input:focus,select:focus{outline:2px solid #4d9d70;border-color:transparent}.modal{position:fixed;inset:0;background:#0009;display:none;align-items:end;justify-content:center;padding:15px;z-index:5}.modal.open{display:flex}.sheet{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:19px;width:100%;max-width:520px;max-height:90vh;overflow:auto}.sheet h3{margin:0 0 16px}.sheet-actions{display:flex;gap:9px;margin-top:16px}.sheet-actions button{flex:1}.note{font-size:12px;line-height:1.5;color:var(--muted)}.footer{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.footer button{font-size:12px}.hidden{display:none!important}
+@media(min-width:600px){.app{padding:28px 24px 50px}.big{font-size:40px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div><div class="eyebrow">OSOBNÉ FINANCIE</div><h1>Moje financie</h1></div>
+    <div class="pill">● ULOŽENÉ LOKÁLNE</div>
+  </header>
+
+  <section class="card hero">
+    <div class="label">Voľné peniaze mesačne</div>
+    <div class="big green" id="surplus">—</div>
+    <div class="label" id="savingRate">—</div>
+    <div class="bartrack"><div class="barfill" id="budgetBar"></div></div>
+    <div class="label" id="budgetCaption">Zostatok po zadaných výdavkoch</div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><div class="label">Mesačné príjmy</div><strong id="incomeTotal">—</strong></div>
+    <div class="stat"><div class="label">Mesačné výdavky</div><strong id="expenseTotal">—</strong></div>
+    <div class="stat"><div class="label">Ročná úspora – odhad</div><strong class="green" id="yearTotal">—</strong></div>
+    <div class="stat"><div class="label">Investovanie mesačne</div><strong id="investTotal">—</strong></div>
+  </section>
+
+  <div class="section-title"><h2>Príjmy</h2><span>mesačne</span></div>
+  <section class="card"><div id="incomeList"></div><div class="addbar"><button class="primary" onclick="openAdd('income')">＋ Pridať príjem</button></div></section>
+
+  <div class="section-title"><h2>Výdavky</h2><span>mesačne</span></div>
+  <section class="card"><div id="expenseList"></div><div class="addbar"><button class="primary" onclick="openAdd('expense')">＋ Pridať výdavok</button></div></section>
+
+  <div class="section-title"><h2>Projekcia úspor</h2><span>pri rovnakom rozpočte</span></div>
+  <section class="card">
+    <div class="label">Potenciálne nasporené za 12 mesiacov</div>
+    <div class="big green" id="projection12">—</div>
+    <div class="label">Bez započítania investičného zhodnotenia a jednorazových zmien.</div>
+    <div class="chart" id="chart"></div>
+    <div class="projection" id="milestones"></div>
+  </section>
+
+  <div class="section-title"><h2>Čo ak…?</h2><span>simulácia rozpočtu</span></div>
+  <section class="card">
+    <div class="fieldgrid">
+      <div class="field"><label>Zmena príjmu mesačne (€)</label><input id="scenarioIncome" type="number" step="10" value="0" oninput="renderScenario()"></div>
+      <div class="field"><label>Zmena výdavkov mesačne (€)</label><input id="scenarioExpense" type="number" step="10" value="0" oninput="renderScenario()"></div>
+    </div>
+    <div style="margin-top:15px"><div class="label">Nový mesačný zostatok</div><div class="big green" id="scenarioMonthly">—</div><div class="label">Odhad za 12 mesiacov: <b id="scenarioYear">—</b></div></div>
+  </section>
+
+  <div class="section-title"><h2>Dáta a záloha</h2><span>iba v tomto zariadení</span></div>
+  <section class="card">
+    <p class="note">Údaje sa ukladajú v úložisku tohto prehliadača. Neodosielajú sa na server. Odporúčame občas exportovať zálohu, najmä pred vymazaním dát prehliadača alebo výmenou telefónu.</p>
+    <div class="footer">
+      <button class="secondary" onclick="exportData()">Exportovať zálohu</button>
+      <button class="secondary" onclick="document.getElementById('importFile').click()">Obnoviť zálohu</button>
+      <button class="secondary" onclick="exportCSV()">Export CSV</button>
+      <button class="secondary" onclick="resetData()">Obnoviť pôvodné hodnoty</button>
+    </div>
+    <input class="hidden" id="importFile" type="file" accept="application/json,.json" onchange="importData(event)">
+  </section>
+  <p class="note" style="text-align:center;margin-top:20px">Osobný rozpočtový prehľad · EUR · Výpočty sú orientačné.</p>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+ <div class="sheet">
+  <h3 id="modalTitle">Pridať položku</h3>
+  <div class="fieldgrid">
+   <div class="field" style="grid-column:1/-1"><label>Názov položky</label><input id="itemName" placeholder="Napr. Vedľajší príjem"></div>
+   <div class="field"><label>Suma (€ mesačne)</label><input id="itemAmount" type="number" min="0" step="0.01" placeholder="0"></div>
+   <div class="field"><label>Kategória</label><select id="itemCategory"><option>Príjem</option><option>Bývanie</option><option>Jedlo</option><option>Doprava</option><option>Poistenie</option><option>Predplatné</option><option>Investovanie</option><option>Ostatné</option></select></div>
+  </div>
+  <div class="sheet-actions"><button class="secondary" onclick="closeModal()">Zrušiť</button><button class="primary" onclick="saveItem()">Uložiť položku</button></div>
+ </div>
+</div>
+
+<script>
+const defaults = {
+ incomes:[{id:1,name:"Čistá mzda",amount:1550,category:"Príjem"}],
+ expenses:[
+  {id:2,name:"Bývanie a jedlo",amount:800,category:"Bývanie"},
+  {id:3,name:"Životné poistenie",amount:50,category:"Poistenie"},
+  {id:4,name:"Pravidelné investovanie",amount:50,category:"Investovanie"},
+  {id:5,name:"Telefón",amount:18,category:"Predplatné"},
+  {id:6,name:"Netflix + Spotify",amount:14,category:"Predplatné"},
+  {id:7,name:"Internet",amount:20,category:"Predplatné"},
+  {id:8,name:"Palivo",amount:100,category:"Doprava"}
+ ]
+};
+let data = load();
+let editing = null, currentType = "expense";
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function load(){try{const x=JSON.parse(localStorage.getItem("personalFinanceDashboard"));if(x&&Array.isArray(x.incomes)&&Array.isArray(x.expenses))return x}catch(e){}return clone(defaults)}
+function persist(){try{localStorage.setItem("personalFinanceDashboard",JSON.stringify(data))}catch(e){alert("Nepodarilo sa uložiť údaje. Exportuj si zálohu.")}}
+function euro(n){return new Intl.NumberFormat("sk-SK",{style:"currency",currency:"EUR",maximumFractionDigits:2}).format(n)}
+function totals(){const inc=data.incomes.reduce((s,x)=>s+Number(x.amount||0),0),exp=data.expenses.reduce((s,x)=>s+Number(x.amount||0),0),invest=data.expenses.filter(x=>x.category==="Investovanie").reduce((s,x)=>s+Number(x.amount||0),0);return {inc,exp,invest,net:inc-exp}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderList(type){const arr=data[type],el=document.getElementById(type==="incomes"?"incomeList":"expenseList");if(!arr.length){el.innerHTML='<div class="note">Zatiaľ tu nemáš žiadne položky.</div>';return}
+ el.innerHTML=arr.map(x=>`<div class="row"><div class="row-main"><div class="row-name">${escapeHtml(x.name)}</div><div class="row-sub">${escapeHtml(x.category||"")}</div></div><div class="amount ${type==="incomes"?"green":""}">${type==="incomes"?"+":"−"}${euro(Number(x.amount))}</div><div class="actions"><button class="iconbtn" aria-label="Upraviť" onclick="editItem('${type}',${x.id})">Upraviť</button><button class="iconbtn" aria-label="Zmazať" onclick="deleteItem('${type}',${x.id})">×</button></div></div>`).join("");
+}
+function render(){const t=totals();document.getElementById("surplus").textContent=euro(t.net);document.getElementById("surplus").className="big "+(t.net>=0?"green":"red");document.getElementById("incomeTotal").textContent=euro(t.inc);document.getElementById("expenseTotal").textContent=euro(t.exp);document.getElementById("yearTotal").textContent=euro(t.net*12);document.getElementById("investTotal").textContent=euro(t.invest);
+ const rate=t.inc?Math.max(-100,Math.min(100,t.net/t.inc*100)):0;document.getElementById("savingRate").textContent=(rate).toFixed(1).replace(".",",")+" % z čistého príjmu zostáva po výdavkoch";document.getElementById("budgetBar").style.width=Math.max(0,Math.min(100,t.inc?((t.inc-t.net)/t.inc*100):0))+"%";document.getElementById("budgetCaption").textContent=t.net>=0?"Zostatok po zadaných výdavkoch":"Výdavky prevyšujú príjmy";
+ renderList("incomes");renderList("expenses");renderProjection(t.net);renderScenario()}
+function renderProjection(net){document.getElementById("projection12").textContent=euro(net*12);const chart=document.getElementById("chart");const max=Math.max(1,net*12);chart.innerHTML=Array.from({length:12},(_,i)=>{const v=net*(i+1),h=Math.max(3,Math.max(0,v)/Math.max(1,max)*100);return `<div class="barcol"><div class="bar" style="height:${h}%"></div><div class="barlabel">${i+1}</div></div>`}).join("");document.getElementById("milestones").innerHTML=[3,6,9,12].map(m=>`<div><small>${m} mes.</small><b>${euro(net*m)}</b></div>`).join("")}
+function renderScenario(){const t=totals(),di=Number(document.getElementById("scenarioIncome").value||0),de=Number(document.getElementById("scenarioExpense").value||0),n=t.net+di-de;const a=document.getElementById("scenarioMonthly");a.textContent=euro(n);a.className="big "+(n>=0?"green":"red");document.getElementById("scenarioYear").textContent=euro(n*12)}
+function openAdd(type){currentType=type;editing=null;document.getElementById("modalTitle").textContent=type==="income"?"Pridať príjem":"Pridať výdavok";document.getElementById("itemName").value="";document.getElementById("itemAmount").value="";document.getElementById("itemCategory").value=type==="income"?"Príjem":"Ostatné";document.getElementById("modal").classList.add("open")}
+function editItem(type,id){currentType=type==="incomes"?"income":"expense";const item=data[type].find(x=>x.id===id);if(!item)return;editing={type,id};document.getElementById("modalTitle").textContent="Upraviť položku";document.getElementById("itemName").value=item.name;document.getElementById("itemAmount").value=item.amount;document.getElementById("itemCategory").value=item.category||"Ostatné";document.getElementById("modal").classList.add("open")}
+function closeModal(){document.getElementById("modal").classList.remove("open")}
+function saveItem(){const name=document.getElementById("itemName").value.trim(),amount=Number(document.getElementById("itemAmount").value),category=document.getElementById("itemCategory").value;if(!name||!Number.isFinite(amount)||amount<0){alert("Vyplň názov a platnú nezápornú sumu.");return}const type=editing?editing.type:(currentType==="income"?"incomes":"expenses");if(editing){const x=data[type].find(x=>x.id===editing.id);if(x)Object.assign(x,{name,amount,category})}else data[type].push({id:Date.now(),name,amount,category});persist();closeModal();render()}
+function deleteItem(type,id){if(!confirm("Naozaj chceš odstrániť túto položku?"))return;data[type]=data[type].filter(x=>x.id!==id);persist();render()}
+function exportData(){const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});download(blob,"moje-financie-zaloha.json")}
+function exportCSV(){const rows=[["Typ","Názov","Kategória","Mesačne EUR"],...data.incomes.map(x=>["Príjem",x.name,x.category,x.amount]),...data.expenses.map(x=>["Výdavok",x.name,x.category,x.amount])];const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\r\n");download(new Blob([csv],{type:"text/csv;charset=utf-8"}),"moje-financie.csv")}
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function importData(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result),d=parsed.data||parsed;if(!Array.isArray(d.incomes)||!Array.isArray(d.expenses))throw Error();data=d;persist();render();alert("Záloha bola obnovená.")}catch(err){alert("Súbor zálohy nemá správny formát.")}e.target.value=""};reader.readAsText(file)}
+function resetData(){if(!confirm("Obnoviť pôvodné hodnoty? Tvoje aktuálne položky sa prepíšu."))return;data=clone(defaults);persist();render()}
+render();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Offline režim sa nepodarilo aktivovať:", err));
+  });
+}
+</script>
+</body>
+</html>
